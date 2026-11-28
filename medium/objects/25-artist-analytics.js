@@ -12,13 +12,14 @@ function getArtistAnalytics(albums) {
                 artist: album.artist,
                 totalAlbums: 0,
                 likedAlbums: likedItems,
-                totalTracks: album.tracks.length,
+                totalTracks: 0,
                 totalDuration: 0,
                 latestAlbumYear: album.year
 
             }
         }
         artistObj[album.artist].totalAlbums += 1;
+        artistObj[album.artist].totalTracks += album.tracks.length
         if ( album.liked){
                 artistObj[album.artist].likedAlbums += 1;
             } 
@@ -26,6 +27,7 @@ function getArtistAnalytics(albums) {
         }
         
         result.push(artistObj)
+        result = Object.values(artistObj)
     
     console.log(result);
     
