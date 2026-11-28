@@ -11,7 +11,7 @@ function getArtistAnalytics(albums) {
             artistObj[album.artist] = {
                 artist: album.artist,
                 totalAlbums: 0,
-                likedAlbums: likedItems,
+                likedAlbums: album.year,
                 totalTracks: 0,
                 totalDuration: 0,
                 latestAlbumYear: album.year
@@ -25,17 +25,16 @@ function getArtistAnalytics(albums) {
         if ( album.liked){
                 artistObj[album.artist].likedAlbums += 1;
             } 
+        if (album.year > artistObj[album.artist].latestAlbumYear) {
+            artistObj[album.artist].latestAlbumYear = album.year
+            }
         
         }
         
        
         result = Object.values(artistObj)
     
-    console.log(result);
-    
-    console.log(result[0]);
-    console.log(result[1]);
-    console.log(result[2]);
+    return result
     
     
 
