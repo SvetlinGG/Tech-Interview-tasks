@@ -2,7 +2,7 @@ function getArtistAnalytics(albums) {
 
     let artistObj = {};
     let result = [];
-    let likedItems = 0;
+    
     
 
     for ( let album of albums){
@@ -28,7 +28,7 @@ function getArtistAnalytics(albums) {
         
         }
         
-        result.push(artistObj)
+       
         result = Object.values(artistObj)
     
     console.log(result);
