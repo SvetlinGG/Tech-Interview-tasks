@@ -6,30 +6,26 @@ function getArtistAnalytics(albums) {
     
 
     for ( let album of albums){
-        //album.title = 1;
-        //let albumCounter = album.title
-        let albumCounter = albums.map(item => item.title)
+        
         if ( !artistObj[album.artist]){
-            albumCounter ++;
-            artistObj = {
+            artistObj[album.artist] = {
                 artist: album.artist,
-                totalAlbums: albumCounter,
+                totalAlbums: 0,
                 likedAlbums: likedItems,
                 totalTracks: album.tracks.length,
                 totalDuration: 0,
                 latestAlbumYear: album.year
 
             }
-            if ( album.liked){
-                artistObj.likedAlbums += 1;
-                result.push(artistObj)
+        }
+        artistObj[album.artist].totalAlbums += 1;
+        if ( album.liked){
+                artistObj[album.artist].likedAlbums += 1;
             } 
         
         }
         
-        }
-        
-        
+        result.push(artistObj)
     
     console.log(result);
     
