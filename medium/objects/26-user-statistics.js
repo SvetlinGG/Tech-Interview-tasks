@@ -51,4 +51,32 @@ getUserStatistics([
         plays: 5,
         liked: true
     }
-])
+]);
+
+// expected output: 
+// [
+//     {
+//         userId: 1,
+//         userName: "Peter",
+//         totalPlays: 37,
+//         totalAlbums: 2,
+//         likedAlbums: 1,
+//         favoriteArtist: "Pink Floyd"
+//     },
+//     {
+//         userId: 2,
+//         userName: "Maria",
+//         totalPlays: 18,
+//         totalAlbums: 2,
+//         likedAlbums: 1,
+//         favoriteArtist: "Metallica"
+//     },
+//     {
+//         userId: 3,
+//         userName: "Ivan",
+//         totalPlays: 15,
+//         totalAlbums: 1,
+//         likedAlbums: 1,
+//         favoriteArtist: "Nirvana"
+//     }
+// ]
