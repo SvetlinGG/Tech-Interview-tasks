@@ -19,7 +19,8 @@ function getArtistAnalytics(albums) {
             }
         }
         artistObj[album.artist].totalAlbums += 1;
-        artistObj[album.artist].totalTracks += album.tracks.length
+        artistObj[album.artist].totalTracks += album.tracks.length;
+        //artistObj[album.artist].totalDuration += album.tracks.reduce((acc, track) => acc + track.duration, 0)
         if ( album.liked){
                 artistObj[album.artist].likedAlbums += 1;
             } 
