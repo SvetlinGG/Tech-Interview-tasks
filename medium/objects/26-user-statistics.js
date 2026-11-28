@@ -1,5 +1,31 @@
 function getUserStatistics(activities){
 
+    let result = [];
+    let userData = {};
+
+    for (let activity of activities){
+        if ( !userData[activity.userId]){
+            userData[activity.userId] = {
+                userId: activity.userId,
+                userName: activity.userName,
+                totalPlays: 0,
+                totalAlbums: 0,
+                likedAlbums: 0,
+                favoriteArtist: activity.artist
+            }
+        }
+
+        userData[activity.userId].totalPlays += activity.plays;
+        userData[activity.userId].totalAlbums ++
+        
+    }
+
+    result = Object.values(userData)
+    console.log(result[0]);
+    console.log(result[1]);
+    console.log(result[2]);
+    
+
 
 }
 getUserStatistics([
@@ -16,67 +42,4 @@ getUserStatistics([
         userName: "Maria",
         album: "Master of Puppets",
         artist: "Metallica",
-        plays: 8,
-        liked: true
-    },
-    {
-        userId: 1,
-        userName: "Peter",
-        album: "Dark Side of the Moon",
-        artist: "Pink Floyd",
-        plays: 20,
-        liked: false
-    },
-    {
-        userId: 3,
-        userName: "Ivan",
-        album: "Nevermind",
-        artist: "Nirvana",
-        plays: 15,
-        liked: true
-    },
-    {
-        userId: 2,
-        userName: "Maria",
-        album: "Ride the Lightning",
-        artist: "Metallica",
-        plays: 10,
-        liked: false
-    },
-    {
-        userId: 1,
-        userName: "Peter",
-        album: "The Wall",
-        artist: "Pink Floyd",
-        plays: 5,
-        liked: true
-    }
-]);
-
-// expected output: 
-// [
-//     {
-//         userId: 1,
-//         userName: "Peter",
-//         totalPlays: 37,
-//         totalAlbums: 2,
-//         likedAlbums: 1,
-//         favoriteArtist: "Pink Floyd"
-//     },
-//     {
-//         userId: 2,
-//         userName: "Maria",
-//         totalPlays: 18,
-//         totalAlbums: 2,
-//         likedAlbums: 1,
-//         favoriteArtist: "Metallica"
-//     },
-//     {
-//         userId: 3,
-//         userName: "Ivan",
-//         totalPlays: 15,
-//         totalAlbums: 1,
-//         likedAlbums: 1,
-//         favoriteArtist: "Nirvana"
-//     }
-// ]
+        p
