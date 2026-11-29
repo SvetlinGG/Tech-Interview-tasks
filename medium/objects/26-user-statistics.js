@@ -23,7 +23,7 @@ function getUserStatistics(activities){
         const key = activity.userId + '-' + activity.album;
 
         if ( !albumSet.has(key)){
-            albumSet.has(key);
+            albumSet.add(key);
             userData[activity.userId].totalAlbums ++;
         }
         if ( activity.liked ){
@@ -37,9 +37,8 @@ function getUserStatistics(activities){
     }
 
     result = Object.values(userData)
-    console.log(result[0]);
-    console.log(result[1]);
-    console.log(result[2]);
+    console.log(result);
+    
     
 
 
