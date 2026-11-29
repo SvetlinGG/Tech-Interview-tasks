@@ -2,6 +2,10 @@ function getUserStatistics(activities){
 
     let result = [];
     let userData = {};
+    const likedSet = new Set();
+    const albumSet = new Set();
+
+
 
     for (let activity of activities){
         if ( !userData[activity.userId]){
@@ -17,10 +21,16 @@ function getUserStatistics(activities){
 
         userData[activity.userId].totalPlays += activity.plays;
         userData[activity.userId].totalAlbums ++
+        
+            const key = activity.userId + '-' + activity.album;
+
+        if ( !albumSet.has(key)){
+            albumSet.has(key);
+            userData[activity.userId].totalAlbums ++;
+        }
         if ( activity.liked ){
-            const set = new Set(activity.liked)
-            if (set.has(activity.artist)){
-                set.add(activity.liked)
+            if (!likedSet.has(key)){
+                likedSet.add(key)
                 userData[activity.userId].likedAlbums +=1;
             }
             //userData[activity.userId].likedAlbums +=1;
