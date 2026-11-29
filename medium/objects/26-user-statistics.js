@@ -20,9 +20,7 @@ function getUserStatistics(activities){
         }
 
         userData[activity.userId].totalPlays += activity.plays;
-        userData[activity.userId].totalAlbums ++
-        
-            const key = activity.userId + '-' + activity.album;
+        const key = activity.userId + '-' + activity.album;
 
         if ( !albumSet.has(key)){
             albumSet.has(key);
