@@ -126,4 +126,11 @@ getArtistAnalytics([
 //         latestAlbumYear: 1986
 //     },
 //     {
-//         arti
+//         artist: "Nirvana",
+//         totalAlbums: 1,
+//         likedAlbums: 1,
+//         totalTracks: 1,
+//         totalDuration: 301,
+//         latestAlbumYear: 1991
+//     }
+// ]
