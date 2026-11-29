@@ -33,7 +33,7 @@ function getUserStatistics(activities){
                 likedSet.add(key)
                 userData[activity.userId].likedAlbums +=1;
             }
-            //userData[activity.userId].likedAlbums +=1;
+            
             userData[activity.userId].favoriteArtist = activity.artist
         }
     }
