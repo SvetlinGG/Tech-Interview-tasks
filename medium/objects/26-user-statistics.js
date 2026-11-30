@@ -16,8 +16,6 @@ function getUserStatistics(activities){
         if (!activePlays[activity.userId][activity.artist]) {
             activePlays[activity.userId][activity.artist] = 0;
         }
-
-        // 3. add the plays to that artist
         activePlays[activity.userId][activity.artist] += activity.plays;
         
 
@@ -50,17 +48,19 @@ function getUserStatistics(activities){
         }
     }
 
-    result = Object.values(userData)
-    // console.log(result[0].favoriteArtist);
-    // console.log(result[1].favoriteArtist);
-    // console.log(result[2].favoriteArtist);
-   console.log(activePlays);
-   console.log(activePlays[1]);
-   console.log(activePlays[2]);
-   
-    
-    
+    for (let userId in activePlays) {
+        let maxPlays = 0;
 
+        for (let artist in activePlays[userId]) {
+            if (activePlays[userId][artist] > maxPlays) {
+                maxPlays = activePlays[userId][artist];
+                userData[userId].favoriteArtist = artist;
+            }
+        }
+    }
+
+    result = Object.values(userData)
+    return result;
 
 }
 getUserStatistics([
