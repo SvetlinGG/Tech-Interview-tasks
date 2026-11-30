@@ -61,3 +61,14 @@ getOrderStatistics([
 // - Ако два продукта имат еднакво количество, можеш да върнеш който и да е.
 // - Не променяй оригиналния масив.
 // - Функцията трябва да работи и с празен масив.
+
+// expected output: for Peter ( for example)
+// {
+//     customer: "Peter",
+//     totalOrders: 2,
+//     completedOrders: 2,
+//     cancelledOrders: 0,
+//     totalSpent: 1000,
+//     mostPurchasedProduct: "Laptop"
+// }
+
