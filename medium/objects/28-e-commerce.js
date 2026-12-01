@@ -1,4 +1,24 @@
 function getSalesAnalytics(sales) {
+
+    let result = [];
+    let productObj = {};
+
+    for ( let sale of sales ){
+        if (!productObj[sale.products.name]){
+            if ( sale.status === 'completed'){
+                productObj[sale.products.name] = {
+                    product: '',
+                    category: "",
+                    totalQuantity: 0,
+                    totalRevenue: 0,
+                    totalOrders: 0,
+                    uniqueCustomers: 0
+                }
+            }
+        }
+    }
+    result = Object.values(productObj);
+    console.log(result[0]);
     
 
 
