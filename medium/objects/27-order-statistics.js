@@ -4,6 +4,7 @@ function getOrderStatistics(orders) {
     let orderObj = {};
     let orderStatus = {}
     const totalSpendSet = new Set()
+    let productQuantities = {};
 
     for ( let order of orders) {
 
@@ -36,6 +37,14 @@ function getOrderStatistics(orders) {
             for (let item of order.items) {
                 totalSpendSet.add(item.name)
                 orderObj[order.customer].totalSpent += item.price * item.quantity;
+
+                if (!productQuantities[order.customer]) {
+                    productQuantities[order.customer] = {};
+                }
+                if (!productQuantities[order.customer][item.name]) {
+                    productQuantities[order.customer][item.name] = 0;
+                }
+                productQuantities[order.customer][item.name] += item.quantity;
         }
         }
         if (order.status === "cancelled") {
@@ -51,6 +60,16 @@ function getOrderStatistics(orders) {
     //         }
     //     }
     // }
+
+    for (let customer in productQuantities) {
+        let maxQuantity = 0;
+        for (let product in productQuantities[customer]) {
+            if (productQuantities[customer][product] > maxQuantity) {
+                maxQuantity = productQuantities[customer][product];
+                orderObj[customer].mostPurchasedProduct = product;
+            }
+        }
+    }
 
 
     result = Object.values(orderObj);
