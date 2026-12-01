@@ -23,7 +23,7 @@ function getOrderStatistics(orders) {
                     completedOrders: 0,
                     cancelledOrders: 0,
                     totalSpent: 0,
-                    // mostPurchasedProduct: "Laptop"
+                    mostPurchasedProduct: ""
             }
         }
 
@@ -42,10 +42,20 @@ function getOrderStatistics(orders) {
             orderObj[order.customer].cancelledOrders +=1;
         }
     }
+    // for ( let customer in orderStatus) {
+    //     let maxPurchased = 0;
+    //     for ( let product in orderStatus[customer]){
+    //         if ( orderStatus[customer][product] > maxPurchased){
+    //             maxPurchased = orderStatus[customer][product];
+    //             orderObj[customer].mostPurchasedProduct = product;
+    //         }
+    //     }
+    // }
+
+
     result = Object.values(orderObj);
-    console.log(result[0]);
-    console.log(result[1]);
-    console.log(result[2]);
+    return result
+    
     
 
 }
