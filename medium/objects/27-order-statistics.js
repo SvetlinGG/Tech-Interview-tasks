@@ -3,6 +3,7 @@ function getOrderStatistics(orders) {
     let result = [];
     let orderObj = {};
     let orderStatus = {}
+    const totalSpendSet = new Set()
 
     for ( let order of orders) {
 
@@ -21,11 +22,19 @@ function getOrderStatistics(orders) {
                     totalOrders: 0,
                     completedOrders: 0,
                     cancelledOrders: 0,
-                    // totalSpent: 1000,
+                    totalSpent: 0,
                     // mostPurchasedProduct: "Laptop"
             }
         }
+
         orderObj[order.customer].totalOrders += 1;
+
+        for (let item of order.items) {
+            totalSpendSet.add(item.name)
+            orderObj[order.customer].totalSpent += item.price * item.quantity;
+        }
+
+
         if (order.status === "completed") {
             orderObj[order.customer].completedOrders +=1;
         }
