@@ -29,14 +29,14 @@ function getOrderStatistics(orders) {
 
         orderObj[order.customer].totalOrders += 1;
 
-        for (let item of order.items) {
-            totalSpendSet.add(item.name)
-            orderObj[order.customer].totalSpent += item.price * item.quantity;
-        }
 
 
         if (order.status === "completed") {
             orderObj[order.customer].completedOrders +=1;
+            for (let item of order.items) {
+                totalSpendSet.add(item.name)
+                orderObj[order.customer].totalSpent += item.price * item.quantity;
+        }
         }
         if (order.status === "cancelled") {
             orderObj[order.customer].cancelledOrders +=1;
