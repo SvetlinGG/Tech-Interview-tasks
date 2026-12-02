@@ -15,13 +15,15 @@ function getSalesAnalytics(sales) {
                     uniqueCustomers: 0
                 }
         }
-        for ( let item of sale.products){
-            if ( sale.status === 'completed'){
+        if ( sale.status === 'completed'){
+            for ( let item of sale.products){
                 productObj[sale.customer].product = item.name
             }
         }
     }
     result = Object.values(productObj);
+    console.log(result);
+    
     console.log(result[0]);
     console.log(result[1]);
     console.log(result[2]);
