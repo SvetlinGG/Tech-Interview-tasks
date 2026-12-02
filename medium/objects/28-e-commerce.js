@@ -4,9 +4,9 @@ function getSalesAnalytics(sales) {
     let productObj = {};
 
     for ( let sale of sales ){
-        if (!productObj[sale.products.name]){
-            if ( sale.status === 'completed'){
-                productObj[sale.products.name] = {
+        
+        if (!productObj[sale.customer]){
+            productObj[sale.customer] = {
                     product: '',
                     category: "",
                     totalQuantity: 0,
@@ -14,11 +14,17 @@ function getSalesAnalytics(sales) {
                     totalOrders: 0,
                     uniqueCustomers: 0
                 }
+        }
+        for ( let item of sale.products){
+            if ( sale.status === 'completed'){
+                productObj[sale.customer].product = item.name
             }
         }
     }
     result = Object.values(productObj);
     console.log(result[0]);
+    console.log(result[1]);
+    console.log(result[2]);
     
 
 
