@@ -2,6 +2,8 @@ function getSalesAnalytics(sales) {
 
     let result = [];
     let productObj = {};
+    const totalSpendSet = new Set();
+    let productQuantity = {};
 
     for ( let sale of sales ){
         
@@ -17,7 +19,16 @@ function getSalesAnalytics(sales) {
         }
         if ( sale.status === 'completed'){
             for ( let item of sale.products){
-                productObj[sale.customer].product = item.name
+                totalSpendSet.add(item.name);
+                productObj[sale.customer].totalRevenue += item.price * item.quantity;
+
+                if (!productQuantity[sale.customer]){
+                    productQuantity[sale.customer] = {};
+                }
+                if (!productQuantity[sale.customer][item.name]){
+                    productQuantity[sale.customer][item.name] = 0;
+                }
+                productQuantity[sale.customer][item.name] += item.quantity
             }
         }
     }
