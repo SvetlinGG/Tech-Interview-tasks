@@ -1,5 +1,31 @@
 function getCustomerStats(orders){
 
+    let result = [];
+    let customerObj = {};
+
+    for ( let order of orders){
+        
+        if (!customerObj[order.customer]){
+            customerObj[order.customer] = {
+                customer: order.customer,
+                totalOrders: 0,
+                completedOrders: 0,
+                totalSpent: 0
+            }
+        }
+        if (order.customer){
+            customerObj[order.customer].totalOrders += 1
+        }
+        if ( order.status === "completed"){
+            customerObj[order.customer].completedOrders += 1
+            customerObj[order.customer].totalSpent += order.amount
+        }
+    }
+
+    result = Object.values(customerObj)
+    return result
+    
+
 
 }
 getCustomerStats([
