@@ -11,4 +11,28 @@ getInventoryStats([
     { id: 6, name: "Monitor", category: "Electronics", price: 400, stock: 7 },
     { id: 7, name: "Shelf", category: "Furniture", price: 100, stock: 8 }
 ]);
- 
+ // basic rules :
+//  За всяка категория трябва да изчислиш:
+// 1. category – име на категорията.
+// 2. totalProducts – общ брой продукти.
+// 3. availableProducts – брой продукти със stock > 0.
+// 4. outOfStock – брой продукти със stock === 0.
+// 5. totalInventoryValue – общата стойност на наличността, изчислена като price * stock.
+
+// expected output:
+// [
+//     {
+//         category: "Electronics",
+//         totalProducts: 4,
+//         availableProducts: 3,
+//         outOfStock: 1,
+//         totalInventoryValue: 4500
+//     },
+//     {
+//         category: "Furniture",
+//         totalProducts: 3,
+//         availableProducts: 2,
+//         outOfStock: 1,
+//         totalInventoryValue: 1700
+//     }
+// ]
