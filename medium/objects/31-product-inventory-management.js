@@ -1,5 +1,26 @@
 function getInventoryStats(products){
 
+    let result = [];
+    let productObj = {};
+
+    for ( let product of products){
+        if (!productObj[product.category]){
+            productObj[product.category] = {
+                category: product.category,
+                totalProducts: 0,
+                availableProducts: 0,
+                outOfStock: 0,
+                totalInventoryValue: 0
+            }
+        }
+    }
+
+    result = Object.values(productObj);
+    console.log(result);
+    console.log(result[0]);
+    console.log(result[1]);
+    
+
 
 }
 getInventoryStats([

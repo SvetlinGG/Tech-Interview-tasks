@@ -40,30 +40,4 @@ getCustomerStats([
 ]);
 
 // basic rules:
-// За всеки клиент трябва да изчислиш:
-// 1. customer – име на клиента.
-// 2. totalOrders – общ брой поръчки.
-// 3. completedOrders – брой завършени поръчки.
-// 4. totalSpent – обща стойност само на завършените поръчки.
-
-// expected output:
-// [
-//   {
-//     customer: "Peter",
-//     totalOrders: 3,
-//     completedOrders: 2,
-//     totalSpent: 320
-//   },
-//   {
-//     customer: "Maria",
-//     totalOrders: 3,
-//     completedOrders: 2,
-//     totalSpent: 400
-//   },
-//   {
-//     customer: "John",
-//     totalOrders: 2,
-//     completedOrders: 1,
-//     totalSpent: 250
-//   }
-// ]
+// За всеки �
