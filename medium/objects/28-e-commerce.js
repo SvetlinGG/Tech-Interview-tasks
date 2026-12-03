@@ -1,4 +1,46 @@
 function getSalesAnalytics(sales) {
+
+    let result = [];
+    let productsObj = {};
+
+    for (let i = 0; i < sales.length; i++) {
+        const order = sales[i];
+        if (order.status !== 'completed') continue;
+
+        for (let j = 0; j < order.products.length; j++) {
+            const product = order.products[j];
+            const key = product.name;
+
+            if (!productsObj[key]) {
+                productsObj[key] = {
+                    product: product.name,
+                    category: product.category,
+                    totalQuantity: 0,
+                    totalRevenue: 0,
+                    totalOrders: new Set(),
+                    uniqueCustomers: new Set()
+                };
+            }
+
+            const obj = productsObj[key];
+            obj.totalQuantity += product.quantity;
+            obj.totalRevenue += product.price * product.quantity;
+            obj.totalOrders.add(order.orderId);
+            obj.uniqueCustomers.add(order.customer);
+        }
+    }
+
+    result = Object.values(productsObj);
+    console.log(result);
+    console.log(result[0]);
+    console.log(result[1]);
+    console.log(result[2]);
+    console.log(result[3]);
+    
+    
+    
+
+    
     
 
 
