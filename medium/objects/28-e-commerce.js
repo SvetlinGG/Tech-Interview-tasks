@@ -62,3 +62,13 @@ getSalesAnalytics([
 // - Брой уникални клиенти и поръчки, а не записи.
 // - Функцията трябва да работи с празен масив.
 // - Можеш да използваш стандартните JavaScript методи и структури от данни.
+
+// expected output: for Laptop 
+// {
+//     product: "Laptop",
+//     category: "Electronics",
+//     totalQuantity: 3,
+//     totalRevenue: 2700,
+//     totalOrders: 2,
+//     uniqueCustomers: 2
+// }
