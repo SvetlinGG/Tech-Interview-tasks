@@ -15,6 +15,11 @@ function getInventoryStats(products){
         }
         if (product.category){
             productObj[product.category].totalProducts +=1;
+            if (product.stock > 0){
+                productObj[product.category].availableProducts +=1;
+            }else{
+                productObj[product.category].outOfStock +=1;
+            }
         }
     }
 
