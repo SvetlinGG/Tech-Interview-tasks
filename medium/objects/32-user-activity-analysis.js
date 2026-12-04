@@ -1,5 +1,15 @@
 function getActiveUsers(users){
 
+    let result = [];
+    
+
+    for ( let user of users){
+        if (user.active === true && user.age >= 25){
+            result.push(user)
+        }
+    }
+    console.log(result);
+    
 
 }
 getActiveUsers([
@@ -11,3 +21,19 @@ getActiveUsers([
     { id: 6, name: "Sophie", age: 31, active: true, score: 88 },
     { id: 7, name: "David", age: 25, active: true, score: 78 }
 ])
+// basic rules:
+// Избира само активните потребители (active === true).
+// Оставя само тези, които са на възраст 25 или повече години.
+// Сортира резултата по score в низходящ ред.
+// Връща нов масив, съдържащ само:
+// - name
+// - age
+// - score
+
+// expected output:
+// [
+//     { name: "Sophie", age: 31, score: 88 },
+//     { name: "Peter", age: 28, score: 85 },
+//     { name: "David", age: 25, score: 78 },
+//     { name: "John", age: 35, score: 70 }
+// ]

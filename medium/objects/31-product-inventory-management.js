@@ -61,6 +61,4 @@ getInventoryStats([
 //         totalProducts: 3,
 //         availableProducts: 2,
 //         outOfStock: 1,
-//         totalInventoryValue: 1700
-//     }
-// ]
+//         total
