@@ -1,14 +1,31 @@
 function getActiveUsers(users){
 
     let result = [];
+    let userObj = {};
     
 
     for ( let user of users){
-        if (user.active === true && user.age >= 25){
-            result.push(user)
+        if (!userObj[user.name]){
+            userObj[user.name] = {
+                name: '',
+                age: '',
+                score: ''
+            }
         }
+        if (user.active === true && user.age >= 25){
+            userObj[user.name].name = user.name;
+            userObj[user.name].age = user.age;
+            userObj[user.name].score = user.score;
+            }
+        
     }
+
+    result = Object.values(userObj).sort((a,b) => b.score - a.score);
     console.log(result);
+    console.log(result[0]);
+    console.log(result[1]);
+    console.log(result[2]);
+    console.log(result[3]);
     
 
 }
