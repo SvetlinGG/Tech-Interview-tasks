@@ -13,6 +13,9 @@ function getInventoryStats(products){
                 totalInventoryValue: 0
             }
         }
+        if (product.category){
+            productObj[product.category].totalProducts +=1;
+        }
     }
 
     result = Object.values(productObj);
