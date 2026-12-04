@@ -20,13 +20,12 @@ function getInventoryStats(products){
             }else{
                 productObj[product.category].outOfStock +=1;
             }
+             productObj[product.category].totalInventoryValue += (product.price * product.stock)
         }
     }
 
     result = Object.values(productObj);
-    console.log(result);
-    console.log(result[0]);
-    console.log(result[1]);
+    return result
     
 
 
