@@ -19,3 +19,16 @@ generateInventoryReport([
 // outOfStock – продукти с quantity === 0.
 // lowStock – продукти с количество под 10, но над 0.
 // categories – общо количество налични бройки по категории.
+
+// expected output:
+// {
+//   totalProducts: 6,
+//   totalStock: 433,
+//   totalValue: 2886,
+//   outOfStock: ["Dishwasher Gel"],
+//   lowStock: ["Body Lotion"],
+//   categories: {
+//     Cosmetics: 328,
+//     Cleaning: 105
+//   }
+// }
