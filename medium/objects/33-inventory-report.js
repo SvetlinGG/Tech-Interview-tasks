@@ -10,4 +10,12 @@ generateInventoryReport([
   { id: 4, name: "Dishwasher Gel", category: "Cleaning", price: 15, quantity: 0 },
   { id: 5, name: "Body Lotion", category: "Cosmetics", price: 10, quantity: 8 },
   { id: 6, name: "Floor Cleaner", category: "Cleaning", price: 7, quantity: 60 }
-])
+]);
+
+// basic rules:
+// totalProducts – общ брой различни продукти.
+// totalStock – общо количество на всички налични бройки.
+// totalValue – общата стойност на склада (price * quantity).
+// outOfStock – продукти с quantity === 0.
+// lowStock – продукти с количество под 10, но над 0.
+// categories – общо количество налични бройки по категории.
