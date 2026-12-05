@@ -1,4 +1,19 @@
 function generateInventoryReport(products) {
+
+    let totalProducts = {};
+
+    for ( let product of products){
+        if (!totalProducts[product.category]){
+            totalProducts[product.category] = {
+                totalProduct: 0,
+                totalStock: 0,
+                totalValue: 0,
+                outOfStock: [],
+                lowStock: [],
+                categories: {}
+            }
+        }
+    }
   
 
 
