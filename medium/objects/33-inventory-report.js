@@ -20,7 +20,8 @@ function generateInventoryReport(products) {
             totalProducts[product.category].totalStock += product.quantity;
         }
     }
-  console.log(totalProducts);
+  console.log(Object.values(totalProducts)[0]);
+  console.log(Object.values(totalProducts)[1]);
   
 
 
