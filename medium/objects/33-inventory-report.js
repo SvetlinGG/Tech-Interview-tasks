@@ -5,7 +5,7 @@ function generateInventoryReport(products) {
     for ( let product of products){
         if (!totalProducts[product.category]){
             totalProducts[product.category] = {
-                totalProduct: 0,
+                totalProducts: 0,
                 totalStock: 0,
                 totalValue: 0,
                 outOfStock: [],
@@ -13,7 +13,14 @@ function generateInventoryReport(products) {
                 categories: {}
             }
         }
+        if ( product.category){
+            totalProducts[product.category].totalProducts +=1;
+        }
+        if ( product.quantity > 0){
+            totalProducts[product.category].totalStock += product.quantity;
+        }
     }
+  console.log(totalProducts);
   
 
 
