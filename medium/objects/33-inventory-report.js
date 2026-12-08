@@ -1,39 +1,41 @@
 function generateInventoryReport(products) {
 
-    let totalProducts = {};
+    let report = {
+        totalProducts: 0,
+        totalStock: 0,
+        totalValue: 0,
+        outOfStock: [],
+        lowStock: [],
+        categories: {}
+    };
 
-    for ( let product of products){
-        if (!totalProducts[product.category]){
-            totalProducts[product.category] = {
-                totalProducts: 0,
-                totalStock: 0,
-                totalValue: 0,
-                outOfStock: [],
-                lowStock: [],
-                categories: {}
-            }
+    for (let product of products) {
+        report.totalProducts += 1;
+        report.totalStock += product.quantity;
+        report.totalValue += product.price * product.quantity;
+
+        if (product.quantity === 0) {
+            report.outOfStock.push(product.name);
+        } else if (product.quantity < 10) {
+            report.lowStock.push(product.name);
         }
-        if ( product.category){
-            totalProducts[product.category].totalProducts +=1;
+
+        if (!report.categories[product.category]) {
+            report.categories[product.category] = 0;
         }
-        if ( product.quantity > 0){
-            totalProducts[product.category].totalStock += product.quantity;
-        }
+        report.categories[product.category] += product.quantity;
     }
-  console.log(Object.values(totalProducts)[0]);
-  console.log(Object.values(totalProducts)[1]);
-  
 
-
+    console.log(report);
 }
-generateInventoryReport([
+console.log(generateInventoryReport([
   { id: 1, name: "Shampoo", category: "Cosmetics", price: 8, quantity: 120 },
   { id: 2, name: "Detergent", category: "Cleaning", price: 12, quantity: 45 },
   { id: 3, name: "Soap", category: "Cosmetics", price: 3, quantity: 200 },
   { id: 4, name: "Dishwasher Gel", category: "Cleaning", price: 15, quantity: 0 },
   { id: 5, name: "Body Lotion", category: "Cosmetics", price: 10, quantity: 8 },
   { id: 6, name: "Floor Cleaner", category: "Cleaning", price: 7, quantity: 60 }
-]);
+]));
 
 // basic rules:
 // totalProducts – общ брой различни продукти.
