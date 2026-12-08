@@ -18,3 +18,13 @@ getInventoryAnalytics([
 // 4. availableProducts – брой продукти с количество над 0.
 // 5. categoryWithMostStock – категорията с най-много налични бройки.
 // 6. totalInventoryValue – общата стойност на склада.
+
+// expected output:
+// {
+//     mostExpensiveProduct: "Dishwasher Gel",
+//     cheapestProduct: "Soap",
+//     averagePrice: 9.17,
+//     availableProducts: 5,
+//     categoryWithMostStock: "Cosmetics",
+//     totalInventoryValue: 2886
+// }
