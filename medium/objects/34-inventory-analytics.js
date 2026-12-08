@@ -9,7 +9,8 @@ function getInventoryAnalytics(products) {
         totalInventoryValue: 0
     };
     let expensive = Object.values(products).sort((a, b) => b.price - a.price)
-    report.mostExpensiveProduct = expensive[0].name
+        report.mostExpensiveProduct = expensive[0].name
+        report.cheapestProduct = expensive[expensive.length-1].name
     
 
     for ( let product of products){
