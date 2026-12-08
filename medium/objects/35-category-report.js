@@ -1,4 +1,21 @@
 function getCategoryReport(products) {
+
+    
+
+    return products.reduce((acc, p) => {
+        if(!acc[p.category]){
+            acc[p.category] = {
+                totalProducts: 0,
+                totalStock: 0,
+                totalValue: 0
+            }
+        }
+        acc[p.category].totalProducts += 1;
+        acc[p.category].totalStock += p.quantity;
+        acc[p.category].totalValue += p.price * p.quantity;
+        return acc;
+    }, {})
+    
     
 
 
