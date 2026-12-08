@@ -17,6 +17,9 @@ function getInventoryAnalytics(products) {
         if ( product.quantity > 0){
             report.availableProducts += 1;
         }
+        if ( product.price > 0){
+            report.averagePrice += Math.ceil(product.price / products.length * 100 ) / 100
+        }
         
         
         
