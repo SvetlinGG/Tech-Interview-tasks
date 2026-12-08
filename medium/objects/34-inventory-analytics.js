@@ -11,3 +11,10 @@ getInventoryAnalytics([
   { id: 5, name: "Body Lotion", category: "Cosmetics", price: 10, quantity: 8 },
   { id: 6, name: "Floor Cleaner", category: "Cleaning", price: 7, quantity: 60 }
 ]);
+// Изисквания
+// 1. mostExpensiveProduct – продуктът с най-висока цена.
+// 2. cheapestProduct – продуктът с най-ниска цена.
+// 3. averagePrice – средната цена на всички продукти, закръглена до 2 знака.
+// 4. availableProducts – брой продукти с количество над 0.
+// 5. categoryWithMostStock – категорията с най-много налични бройки.
+// 6. totalInventoryValue – общата стойност на склада.
