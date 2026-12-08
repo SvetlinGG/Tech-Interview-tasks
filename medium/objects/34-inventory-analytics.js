@@ -1,5 +1,27 @@
 function getInventoryAnalytics(products) {
+
+    let report = {
+        mostExpensiveProduct: "",
+        cheapestProduct: "",
+        averagePrice: 0,
+        availableProducts: 0,
+        categoryWithMostStock: "",
+        totalInventoryValue: 0
+    };
+    let expensive = Object.values(products).sort((a, b) => b.price - a.price)
+    report.mostExpensiveProduct = expensive[0].name
     
+
+    for ( let product of products){
+        if ( product.quantity > 0){
+            report.availableProducts += 1;
+        }
+        
+        
+        
+    }
+    
+    console.log(report);
     
 
 }
