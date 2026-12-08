@@ -9,13 +9,18 @@ function getInventoryAnalytics(products) {
         totalInventoryValue: 0
     };
     let expensive = Object.values(products).sort((a, b) => b.price - a.price)
+    let stock = Object.values(products).sort((a, b) => b.quantity - a.quantity)
+
+    report.totalInventoryValue = products.reduce((acc, p) => acc + (p.price * p.quantity), 0)
         report.mostExpensiveProduct = expensive[0].name
         report.cheapestProduct = expensive[expensive.length-1].name
+        report.categoryWithMostStock = stock[0].category
     
 
     for ( let product of products){
         if ( product.quantity > 0){
             report.availableProducts += 1;
+            report.totalInventoryValue += product.quantity
         }
         if ( product.price > 0){
             report.averagePrice += Math.ceil(product.price / products.length * 100 ) / 100
