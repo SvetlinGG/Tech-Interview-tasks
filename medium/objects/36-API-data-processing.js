@@ -2,11 +2,22 @@ async function getUserData(){
 
     const url = "https://jsonplaceholder.typicode.com/users";
 
-    
+    let userData = {
+        totalUsers: 0,
+        cities: {},
+        companies: {},
+        usersByCity: {}
+    }
 
-    let response = await fetch(url)
-    let data = response.json()
-     
+
+
+    
+    try {
+        let response = await fetch(url)
+        let data = response.json()
+    } catch (error) {
+        new Error("something went wrong")
+    }
 
 
 }
