@@ -21,7 +21,7 @@ async function getUserData(){
             if (!userData.cities[city]){
                 userData.cities[city] = 0;
             }
-            userData.cities[city] = 1;
+            userData.cities[city] += 1;
 
             if (!userData.companies[item.company.name] ){
                 userData.companies[item.company.name] = 0;
@@ -31,12 +31,13 @@ async function getUserData(){
             if (!userData.usersByCity[city]){
                 userData.usersByCity[city] = [];
             }
-            userData.usersByCity[city] = [item.name];
+            userData.usersByCity[city].push(item.name);
         }
     } catch (error) {
-        new Error("something went wrong")
+        console.error("Something went wrong:", error);
+        throw error;
     }
-    console.log(userData);
+    return userData
     
 
 
