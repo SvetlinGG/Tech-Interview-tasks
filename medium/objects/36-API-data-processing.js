@@ -19,8 +19,12 @@ async function getUserData(){
             userData.totalUsers ++;
             let city = item.address.city;
             if (!userData.cities[city]){
-                userData.cities[city] = 1;
+                userData.cities[city] = 0;
             }
+            userData.cities[city] = 1;
+            if (!userData.companies[item.company.name] ){
+                userData.companies[item.company.name] = 0;
+            }userData.companies[item.company.name] += 1;
         }
     } catch (error) {
         new Error("something went wrong")
