@@ -22,9 +22,16 @@ async function getUserData(){
                 userData.cities[city] = 0;
             }
             userData.cities[city] = 1;
+
             if (!userData.companies[item.company.name] ){
                 userData.companies[item.company.name] = 0;
-            }userData.companies[item.company.name] += 1;
+            }
+            userData.companies[item.company.name] += 1;
+
+            if (!userData.usersByCity[city]){
+                userData.usersByCity[city] = [];
+            }
+            userData.usersByCity[city] = [item.name];
         }
     } catch (error) {
         new Error("something went wrong")
