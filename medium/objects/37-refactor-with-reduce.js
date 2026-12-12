@@ -1,0 +1,38 @@
+async function getUserData() {
+    const url = "https://jsonplaceholder.typicode.com/users";
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        const userData = data.reduce((acc, item) => {
+
+            // 1. Count users
+
+            // 2. Group by city
+
+            // 3. Group by company
+
+            // 4. Group names by city
+
+            return acc;
+
+        }, {
+            totalUsers: 0,
+            cities: {},
+            companies: {},
+            usersByCity: {}
+        });
+
+        return userData;
+
+    } catch (error) {
+        console.error(error);
+        throw error;
+    }
+}
