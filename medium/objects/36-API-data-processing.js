@@ -13,11 +13,20 @@ async function getUserData(){
 
     
     try {
-        let response = await fetch(url)
-        let data = response.json()
+        let response = await fetch(url);
+        let data = await response.json();
+        for ( let item of data){
+            userData.totalUsers ++;
+            let city = item.address.city;
+            if (!userData.cities[city]){
+                userData.cities[city] = 1;
+            }
+        }
     } catch (error) {
         new Error("something went wrong")
     }
+    console.log(userData);
+    
 
 
 }
