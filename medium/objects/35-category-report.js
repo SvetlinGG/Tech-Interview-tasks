@@ -25,4 +25,4 @@ getCategoryReport([
   { id: 2, name: "Detergent", category: "Cleaning", price: 12, quantity: 45 },
   { id: 3, name: "Soap", category: "Cosmetics", price: 3, quantity: 200 },
   { id: 4, name: "Dishwasher Gel", category: "Cleaning", price: 15, quantity: 0 },
-  { i
+])

@@ -13,6 +13,7 @@ async function getUserData() {
         const userData = data.reduce((acc, item) => {
 
             // 1. Count users
+            acc[item.id].totalUsers ++;
 
             // 2. Group by city
 
@@ -20,7 +21,8 @@ async function getUserData() {
 
             // 4. Group names by city
 
-            return acc;
+            console.log(acc);
+            
 
         }, {
             totalUsers: 0,
@@ -29,7 +31,8 @@ async function getUserData() {
             usersByCity: {}
         });
 
-        return userData;
+        console.log(userData);
+        ;
 
     } catch (error) {
         console.error(error);
