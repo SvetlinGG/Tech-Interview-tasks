@@ -29,6 +29,10 @@ async function getUserData() {
             acc.companies[item.company.name] += 1;
 
             // 4. Group names by city
+            if (!acc.usersByCity[city]){
+                acc.usersByCity[city] = [];
+            }
+            acc.usersByCity[city].push(item.name);
 
             return acc;
             
