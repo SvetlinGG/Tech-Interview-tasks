@@ -19,6 +19,11 @@ async function eCommerce(){
             }
             acc.ordersByCustomer[order] += 1;
 
+            if (!acc.ordersList[item.userId] ){
+                acc.ordersList[item.userId] = [];
+            }
+            acc.ordersList[item.userId].push(item.title);
+
             return acc;
 
         }, {
