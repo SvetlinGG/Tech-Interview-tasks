@@ -2,9 +2,33 @@ async function eCommerce(){
 
     const url = 'https://jsonplaceholder.typicode.com/posts';
 
-    const response = await fetch(url);
-    const data = await response.json();
-    console.log(data);
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+        const data = await response.json();
+
+        const userData = data.reduce((acc, item) => {
+
+            acc.totalOrders ++;
+
+            return acc;
+
+        }, {
+            totalOrders: 0,
+            ordersByCustomer: {},
+            ordersList: {},
+            customersWithMostOrders: {}
+        });
+
+        console.log(userData);
+    } catch (error) {
+        console.error(error);
+        throw error;
+    }
+    
+    
     
 
 }
