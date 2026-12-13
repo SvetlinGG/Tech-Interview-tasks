@@ -9,3 +9,18 @@ async function eCommerce(){
 
 }
 eCommerce();
+
+// expected output:
+// {
+//     totalOrders: 100,
+//     ordersByCustomer: {
+//         1: 10,
+//         2: 10
+//         // ...
+//     },
+//     ordersList: {
+//         1: ["Order title 1", "Order title 2"]
+//         // ...
+//     },
+//     customersWithMostOrders: [1, 2, 3]
+// }
