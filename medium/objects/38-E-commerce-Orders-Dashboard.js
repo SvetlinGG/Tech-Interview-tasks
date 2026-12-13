@@ -13,6 +13,12 @@ async function eCommerce(){
 
             acc.totalOrders ++;
 
+            const order = item.userId;
+            if (!acc.ordersByCustomer[order]){
+                acc.ordersByCustomer[order] = 0;
+            }
+            acc.ordersByCustomer[order] += 1;
+
             return acc;
 
         }, {
