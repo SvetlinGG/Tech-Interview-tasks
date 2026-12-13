@@ -23,6 +23,10 @@ async function getUserData() {
             acc.cities[city] += 1;
 
             // 3. Group by company
+            if (!acc.companies[item.company.name] ){
+                acc.companies[item.company.name] = 0;
+            }
+            acc.companies[item.company.name] += 1;
 
             // 4. Group names by city
 
