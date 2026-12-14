@@ -12,7 +12,9 @@ async function fetchProducts(){
         const data = await response.json();
 
         let input = document.getElementById('searchInput');
-        
+        let select = document.getElementById('categoryFilter');
+        let container = document.getElementById('productContainer');
+        let message = document.getElementById('message');
 
 
         // function renderProducts(productsToRender) {}
