@@ -24,6 +24,13 @@ async function eCommerce(){
             }
             acc.ordersList[item.userId].push(item.title);
 
+            const customersSorted = Object.entries(acc.ordersByCustomer)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 3)
+                .map(entry => entry[0]);
+
+            acc.customersWithMostOrders = customersSorted;
+
             return acc;
 
         }, {
@@ -33,7 +40,7 @@ async function eCommerce(){
             customersWithMostOrders: {}
         });
 
-        console.log(userData);
+        return userData;
     } catch (error) {
         console.error(error);
         throw error;
