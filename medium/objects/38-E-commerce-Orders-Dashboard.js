@@ -24,21 +24,20 @@ async function eCommerce(){
             }
             acc.ordersList[item.userId].push(item.title);
 
-            const customersSorted = Object.entries(acc.ordersByCustomer)
-                .sort((a, b) => b[1] - a[1])
-                .slice(0, 3)
-                .map(entry => entry[0]);
-
-            acc.customersWithMostOrders = customersSorted;
-
             return acc;
 
         }, {
             totalOrders: 0,
             ordersByCustomer: {},
             ordersList: {},
-            customersWithMostOrders: {}
+            customersWithMostOrders: []
         });
+
+        const maxOrders = Math.max(...Object.values(userData.ordersByCustomer));
+
+        userData.customersWithMostOrders = Object.entries(userData.ordersByCustomer)
+            .filter(([userId, count]) => count === maxOrders)
+            .map(([userId]) => Number(userId));
 
         return userData;
     } catch (error) {
