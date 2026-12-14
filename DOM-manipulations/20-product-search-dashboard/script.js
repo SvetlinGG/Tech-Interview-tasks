@@ -1,6 +1,7 @@
-async function searchDashboard(){
+async function fetchProducts(){
 
     const url = 'https://fakestoreapi.com/products';
+    let products = [];
 
     try {
         const response = await fetch(url);
@@ -10,9 +11,9 @@ async function searchDashboard(){
         }
         const data = await response.json();
 
-        let products = [];
+        let input = document.getElementById('searchInput');
+        
 
-        // async function fetchProducts() {}
 
         // function renderProducts(productsToRender) {}
 
@@ -28,4 +29,4 @@ async function searchDashboard(){
 
 
 };
-searchDashboard();
+fetchProducts();
