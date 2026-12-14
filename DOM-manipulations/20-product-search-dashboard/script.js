@@ -16,8 +16,17 @@ async function fetchProducts(){
         let container = document.getElementById('productContainer');
         let message = document.getElementById('message');
 
-
-        // function renderProducts(productsToRender) {}
+        function renderProducts(productsToRender) {
+            container.textContent = productsToRender.map(product => `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.title}">
+                    <h3>${product.title}</h3>
+                    <p class="price">$${product.price}</p>
+                    <p class="category">${product.category}</p>
+                    <p class="description">${product.description}</p>
+                </div>
+            `).join('');
+        }
 
         // function populateCategories() {}
 
