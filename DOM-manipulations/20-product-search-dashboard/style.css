@@ -1,0 +1,121 @@
+:root {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --text: #1f2330;
+  --muted: #6b7280;
+  --border: #e3e6ee;
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.15);
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-hover: 0 10px 24px rgba(16, 24, 40, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1000px;
+  padding: 48px 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Controls */
+#searchInput,
+#categoryFilter {
+  height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#searchInput {
+  width: calc(100% - 220px);
+  margin-right: 8px;
+}
+
+#categoryFilter {
+  width: 200px;
+  cursor: pointer;
+}
+
+#searchInput:focus,
+#categoryFilter:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+#searchInput::placeholder {
+  color: var(--muted);
+}
+
+/* Product grid */
+#productsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+#productsContainer > * {
+  margin: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#productsContainer > *:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+#productsContainer h2,
+#productsContainer h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+#productsContainer p {
+  margin: 4px 0;
+  color: var(--muted);
+}
+
+/* Empty-state / info message */
+#message {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+#message:empty {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  #searchInput,
+  #categoryFilter {
+    width: 100%;
+    margin: 0 0 10px;
+  }
+}
