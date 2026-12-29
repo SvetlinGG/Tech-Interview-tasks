@@ -3,14 +3,15 @@ function areEqual( left, right){
     return false
 }
 
-const userA = {
+let userA = {
     name: 'jon',
     age: 25
 }
 
-const userB = {
+let userB = {
     name: 'jon',
     age: 25
 }
+//userA = userB
 
 console.log(`result: ${areEqual(userA, userB)}`);
